@@ -2,6 +2,7 @@
 ---
 {%- assign release = site.github.releases | first -%}
 {%- assign asset = release.assets | where: "name", "iSH.ipa" -%}
+{%- assign build = release.name | split: ' ' | shift -%}
 {
     "name": {{ site.title | jsonify }},
     "identifier": "app.ish.iSH",
@@ -17,11 +18,16 @@
             "screenshotURLs": [
                 {{ "/assets/front-iphone-full.png" | absolute_url | jsonify }}
             ],
-            "version": {{ release.name | jsonify }},
-            "versionDate": {{ release.created_at | date_to_xmlschema | jsonify }},
-            "versionDescription": {{ release.body | jsonify }},
-            "downloadURL": {{ asset[0].browser_download_url | jsonify }},
-            "size": {{ asset[0].size | jsonify }}
+            "versions": [
+              {
+                "version": "1.3.3",
+                "buildVersion": {{ build[0] | jsonify }},
+                "date": {{ release.created_at | date_to_xmlschema | jsonify }},
+                "localizedDescription": {{ release.body | jsonify }},
+                "downloadURL": {{ asset[0].browser_download_url | jsonify }},
+                "size": {{ asset[0].size | jsonify }}
+              }
+            ]
         }
     ],
     "userInfo": {}
